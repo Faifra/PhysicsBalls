@@ -629,77 +629,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1368669235
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1368669238}
-  - component: {fileID: 1368669237}
-  - component: {fileID: 1368669236}
-  m_Layer: 0
-  m_Name: Line1
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1368669236
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1368669235}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d6ace8d973d45e44bac1d9fee703656b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::eduRigidBody
-  position: {x: 0, y: 0}
-  rotation: 0
-  velocity: {x: 0, y: 0}
-  angularVelocity: 0
-  appliedForce: {x: 0, y: 0}
-  appliedTorque: 0
-  mass: 5
-  momentOfInertia: 1
-  coefficientOfRestitution: 1
-  skipFrames: 0
---- !u!114 &1368669237
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1368669235}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d0bf73fef31e043488fe96d48597396d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::eduPlaneCollider
-  planeSize: 5
-  normalLength: 2
-  planeColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  normalColor: {r: 1, g: 0, b: 0, a: 1}
---- !u!4 &1368669238
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1368669235}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.57686, y: -2.88, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1554109678
 GameObject:
   m_ObjectHideFlags: 0
@@ -731,8 +660,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::eduForces
   enableGravity: 1
   enableTorque: 0
+  enableDrag: 0
+  enableWind: 0
+  enableBuoyancy: 0
   gravity: {x: 0, y: -9.81}
   constantTorque: 0
+  airDensity: 1.23
+  dragCoefficient: 0.6
+  windSpeed: 10
+  windDirection: {x: 1, y: 0, z: 0}
+  windHeightFactor: 0.2
+  fluidDensity: 997
+  fluidLevelY: 0
 --- !u!4 &1554109680
 Transform:
   m_ObjectHideFlags: 0
@@ -1239,4 +1178,3 @@ SceneRoots:
   - {fileID: 1902277800}
   - {fileID: 1070849987}
   - {fileID: 199527132}
-  - {fileID: 1368669238}

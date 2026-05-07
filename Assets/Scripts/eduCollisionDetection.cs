@@ -13,7 +13,7 @@ public class eduCollisionDetection : MonoBehaviour
 
     void FixedUpdate()
     {
-        // --- Circle vs Plane ---
+        // Circle vs Plane
         foreach (var c in circles)
         {
             foreach (var p in planes)
@@ -22,7 +22,7 @@ public class eduCollisionDetection : MonoBehaviour
             }
         }
 
-        // --- Circle vs Circle ---
+        // Circle vs Circle
         for (int i = 0; i < circles.Length; i++)
         {
             for (int j = i + 1; j < circles.Length; j++)

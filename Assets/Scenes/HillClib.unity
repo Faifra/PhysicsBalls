@@ -1083,6 +1083,7 @@ GameObject:
   - component: {fileID: 300807344}
   - component: {fileID: 300807347}
   - component: {fileID: 300807348}
+  - component: {fileID: 300807350}
   m_Layer: 0
   m_Name: Tire_0 (1)
   m_TagString: Untagged
@@ -1252,6 +1253,18 @@ WheelJoint2D:
   m_Motor:
     m_MotorSpeed: 0
     m_MaximumMotorForce: 10000
+--- !u!114 &300807350
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 300807342}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6366ee97f6b541449155028b9487355a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TMP_SpriteAnimator
 --- !u!1 &336701286
 GameObject:
   m_ObjectHideFlags: 0

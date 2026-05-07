@@ -33,13 +33,12 @@ public class eduRigidBody : MonoBehaviour
             
         }
 
-        // This is the update frame
         frameCounter = 0;
 
         // Effective timestep = (skipFrames + 1) * baseDt
         float dt = (skipFrames + 1) * baseDt;
 
-        // --- Integration (semi-implicit Euler) ---
+        // Integration (semi-implicit Euler)
 
         // Linear
         velocity += (appliedForce / mass) * dt;

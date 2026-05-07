@@ -629,6 +629,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::eduPlaneCollider
   planeSize: 5
   normalLength: 2
+  coefficientOfRestitution: 1
   planeColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   normalColor: {r: 1, g: 0, b: 0, a: 1}
 --- !u!4 &1539257974
@@ -677,8 +678,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::eduForces
   enableGravity: 0
   enableTorque: 1
+  enableDrag: 0
+  enableWind: 0
+  enableBuoyancy: 0
   gravity: {x: 0, y: -9.81}
   constantTorque: -150
+  airDensity: 1.23
+  dragCoefficient: 0.6
+  windSpeed: 10
+  windDirection: {x: 1, y: 0, z: 0}
+  windHeightFactor: 0.2
+  fluidDensity: 997
+  fluidLevelY: 0
 --- !u!4 &1554109680
 Transform:
   m_ObjectHideFlags: 0

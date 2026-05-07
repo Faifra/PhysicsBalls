@@ -1,25 +1,19 @@
 using UnityEngine;
-
+using UnityEngine.SceneManagement;
 public class eduForces : MonoBehaviour
 {
-    // -----------------------------
-    // Force toggles
-    // -----------------------------
+
     public bool enableGravity = true;
     public bool enableTorque = false;
     public bool enableDrag = true;
     public bool enableWind = true;
     public bool enableBuoyancy = true;
 
-    // -----------------------------
-    // Gravity + torque
-    // -----------------------------
+
     public Vector2 gravity = new Vector2(0f, -9.81f);
     public float constantTorque = 0f;
 
-    // -----------------------------
-    // Aerodynamic constants
-    // -----------------------------
+
     public float airDensity = 1.23f;      // ρ_air
     public float dragCoefficient = 0.6f;  // Cd
 
@@ -28,15 +22,11 @@ public class eduForces : MonoBehaviour
     public Vector3 windDirection = Vector3.right;
     public float windHeightFactor = 0.2f; // spatial variability
 
-    // -----------------------------
-    // Buoyancy parameters
-    // -----------------------------
-    public float fluidDensity = 997f;     // ρ_fluid (water ≈ 997 kg/m³)
-    public float fluidLevelY = 0f;        // y-level of fluid surface
 
-    // -----------------------------
+    public float fluidDensity = 997f;    
+    public float fluidLevelY = 0f;       
+
     // Cached rigid bodies
-    // -----------------------------
     private eduRigidBody[] bodies;
 
     void Start()
@@ -46,6 +36,12 @@ public class eduForces : MonoBehaviour
 
     void FixedUpdate()
     {
+
+                if (Input.GetKeyDown(KeyCode.R))
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
+
         foreach (var rb in bodies)
         {
             if (rb == null) continue;
@@ -67,9 +63,9 @@ public class eduForces : MonoBehaviour
         }
     }
 
-    // ============================================================
+
     // DRAG FORCE — opposes velocity
-    // ============================================================
+
     void ApplyDrag(eduRigidBody rb)
     {
         var col = rb.GetComponent<eduCircleCollider>();
@@ -89,9 +85,7 @@ public class eduForces : MonoBehaviour
         rb.applyForce(dragForce);
     }
 
-    // ============================================================
-    // WIND FORCE — with spatial variability
-    // ============================================================
+
     void ApplyWind(eduRigidBody rb)
     {
         var col = rb.GetComponent<eduCircleCollider>();
@@ -112,9 +106,6 @@ public class eduForces : MonoBehaviour
         rb.applyForce(windForce);
     }
 
-    // ============================================================
-    // BUOYANCY — upward force for submerged objects
-    // ============================================================
     void ApplyBuoyancy(eduRigidBody rb)
     {
         var col = rb.GetComponent<eduCircleCollider>();
@@ -130,7 +121,6 @@ public class eduForces : MonoBehaviour
         if (bottomY >= fluidLevelY)
             return;
 
-        // Minimum requirement allows using full circle area for simplicity
         float g = gravity.magnitude; // use same g as gravity
         float buoyancyMag = fluidDensity * g * area;
 
@@ -145,7 +135,7 @@ public class eduForces : MonoBehaviour
             Debug.DrawLine(Vector3.zero, (Vector3)gravity.normalized * 2f, Color.yellow);
         }
 
-        // Optional: visualize fluid level
+        // visualize fluid level
         Debug.DrawLine(
             new Vector3(-100f, fluidLevelY, 0f),
             new Vector3(100f, fluidLevelY, 0f),
